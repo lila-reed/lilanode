@@ -17,7 +17,7 @@ const REQUEST_TIMEOUT_MS = 15_000;
 
 /** 使用已保存的密钥调用智谱 Web Search API。 */
 export async function glmSearch(query: string, signal: AbortSignal, options = searchSettings()): Promise<GlmSearchResult[]> {
-  const apiKey = readGlmSearchKey();
+  const apiKey = readGlmSearchKey(options.entryId);
   if (!apiKey) throw new Error('GLM 网络搜索尚未配置 API Key');
   const normalizedQuery = query.trim();
   if (!normalizedQuery || normalizedQuery.length > MAX_QUERY_LENGTH) throw new TypeError('搜索内容必须为 1 到 70 个字符');

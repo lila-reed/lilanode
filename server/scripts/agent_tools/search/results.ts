@@ -18,7 +18,7 @@ function parseArray(text:string) {
 }
 
 /** 统一供应商响应，过滤无来源资料。 */
-export async function searchSources(settings:SearchSettings, runtime:AgentRuntime, query:string,
+export async function searchSources(settings:SearchSettings, runtime:Pick<AgentRuntime, 'webSearch'>, query:string,
   signal:AbortSignal, account:(usage:object)=>Promise<void>):Promise<SearchEntry[]> {
   let rows:unknown[] = [];
   if (settings.provider==='glm') {

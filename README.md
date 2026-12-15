@@ -1,5 +1,7 @@
 # 公共组件
 
+[版本更新与适配说明](CHANGELOG.md)
+
 使用 Node.js 26。可复用父目录的 npm 安装，或在本目录执行 `npm install`。独立检查用 `npm run check` 和 `node scripts/check_modules.cjs`。模块只导入本目录内的文件、Node 内置模块和已声明的 npm 包。应用负责启动、权限、路由和停机。
 
 - [模型目录](server/config/llms.json)、[LLM 协议](server/scripts/llm_apis/)与[候选路由](server/scripts/model_access/)。

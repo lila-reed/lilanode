@@ -8,6 +8,10 @@ export interface LLMChatSettings {
   prompt: string;
   /** 是否允许本次对话按需联网检索，未指定时关闭。 */
   webSearch?: boolean;
+  /** 对话选用的搜索连接编号。 */
+  searchEntryId?: string;
+  /** 对话每轮允许的搜索调用次数。 */
+  searchMaxCalls?: number;
   /** 覆盖供应商默认温度。 */
   temperature?: number;
   /** 覆盖供应商默认核采样阈值。 */
@@ -154,6 +158,8 @@ export class LLMChatStore {
     const settings: LLMChatSettings = {
       aiUserId: Number.isSafeInteger(storedSettings.aiUserId) ? storedSettings.aiUserId! : 0,
       prompt: storedSettings.prompt ?? '',
+      ...(typeof storedSettings.searchEntryId === 'string' ? { searchEntryId: storedSettings.searchEntryId } : {}),
+      ...(Number.isSafeInteger(storedSettings.searchMaxCalls) ? { searchMaxCalls: storedSettings.searchMaxCalls } : {}),
       ...(typeof storedSettings.webSearch === 'boolean' ? { webSearch: storedSettings.webSearch } : {}),
       ...(storedSettings.temperature === undefined ? {} : { temperature: storedSettings.temperature }),
       ...(storedSettings.topP === undefined ? {} : { topP: storedSettings.topP }),

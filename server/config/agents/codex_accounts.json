@@ -1,0 +1,9 @@
+[
+  {
+    "id": "personal",
+    "name": "个人订阅",
+    "allowedUserIds": [],
+    "webEnabled": true,
+    "model": "gpt-6.1-terra"
+  }
+]

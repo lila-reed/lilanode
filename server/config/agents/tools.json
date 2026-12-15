@@ -1,0 +1,282 @@
+{
+  "get_game_spec": {
+    "description": "读取本游戏规则和允许查看的 Bot 接口源码、基准 Bot 源码。首次写代码前调用。",
+    "handler": "read_game_spec",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "type": "string"
+        },
+        "botInterface": {
+          "type": "string"
+        },
+        "exampleBot": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rules",
+        "botInterface",
+        "exampleBot"
+      ]
+    }
+  },
+  "read_bot": {
+    "description": "读取当前任务工作区内的候选 bot.js。",
+    "handler": "read_bot",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ]
+    }
+  },
+  "save_bot": {
+    "description": "保存完整 JavaScript 源码到当前工作区的 bot.js，返回版本哈希。启用测试时，覆盖后的版本须通过对照才能提交。",
+    "handler": "save_bot",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "source",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "hash": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "hash"
+      ]
+    }
+  },
+  "edit_bot": {
+    "description": "按 read_bot 或 save_bot 返回的 hash 编辑草稿。仅替换一处完全匹配的原文，返回新 hash。启用测试时新版本须重新通过对照。",
+    "handler": "edit_bot",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "hash": { "type": "string" },
+        "before": { "type": "string", "minLength": 1 },
+        "after": { "type": "string" },
+        "summary": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["hash", "before", "after", "summary"],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": { "hash": { "type": "string" } },
+      "required": ["hash"]
+    }
+  },
+  "test_bot": {
+    "description": "对当前候选运行一批固定种子的对照测试，返回全部对局的报告、剩余批次和最近一次成功提交的哈希。剩余批次为 null 表示不限。已测源码可查阅缓存结果。",
+    "handler": "test_bot",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "report": {
+          "type": "string"
+        },
+        "remainingBatches": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "submittedHash": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "passed",
+        "report",
+        "remainingBatches"
+      ]
+    }
+  },
+  "submit_bot": {
+    "description": "用当前草稿替换有效提交。启用测试时，须先通过对照。之后仍可修改草稿并再次提交。",
+    "handler": "submit_bot",
+    "allowAfterTimeout": true,
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "hash": {
+          "type": "string"
+        },
+        "remainingBatches": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "hash",
+        "remainingBatches"
+      ]
+    }
+  },
+  "finalize_bot": {
+    "description": "以最后一次提交的版本交卷，结束任务。未提交的草稿不会参与比赛。",
+    "handler": "finalize_bot",
+    "allowAfterTimeout": true,
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "hash": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "hash"
+      ]
+    }
+  },
+  "list_submissions": {
+    "description": "按最近采用的顺序列出本任务提交过的不同版本，含哈希、摘要和采用时间。按 nextOffset 翻页，null 表示已读完。currentHash 是目前有效的提交。",
+    "handler": "list_submissions",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "offset": { "type": "integer", "minimum": 0 } },
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "hash": { "type": "string" }, "summary": { "type": "string" }, "submittedAt": { "type": "string" } },
+            "required": ["hash", "summary", "submittedAt"]
+          }
+        },
+        "currentHash": { "type": ["string", "null"] },
+        "nextOffset": { "type": ["integer", "null"] }
+      },
+      "required": ["versions", "currentHash", "nextOffset"]
+    }
+  },
+  "read_submission": {
+    "description": "按完整哈希读取本任务中一次有效提交的 JavaScript 源码。",
+    "handler": "read_submission",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" } },
+      "required": ["hash"],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": { "source": { "type": "string" } },
+      "required": ["source"]
+    }
+  },
+  "compare_submissions": {
+    "description": "按行比较本任务中两个有效提交。减号是 fromHash 的旧行，加号是 toHash 的新行，数字是各版本从 1 开始的行号，后跟 JSON 字符串形式的原文。truncated 表示省略了部分输出，exact 为 false 时显示共同首尾之间的改动范围。",
+    "handler": "compare_submissions",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "fromHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "toHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      },
+      "required": ["fromHash", "toHash"],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": { "changes": { "type": "string" }, "truncated": { "type": "boolean" }, "exact": { "type": "boolean" } },
+      "required": ["changes", "truncated", "exact"]
+    }
+  },
+  "rollback_submission": {
+    "description": "将本任务曾提交的指定版本立即重新设为有效提交。保留当前草稿和全部历史，不消耗测试批次。",
+    "handler": "rollback_submission",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" } },
+      "required": ["hash"],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": { "hash": { "type": "string" } },
+      "required": ["hash"]
+    }
+  },
+  "get_remaining_time": {
+    "description": "查询本任务的剩余工作时间。remainingMs 为剩余毫秒数，null 表示不限时，0 表示倒计时已归零。工具执行和排队期间暂停计时。",
+    "handler": "get_remaining_time",
+    "allowAfterTimeout": true,
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+    "outputSchema": {
+      "type": "object",
+      "properties": { "remainingMs": { "type": ["integer", "null"] } },
+      "required": ["remainingMs"]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "agentRuntimes": {},
+  "games": [
+    "snake01"
+  ],
+  "workspaceDirectory": "agent_workspaces",
+  "runTimeoutMs": 240000,
+  "maxConcurrentRuns": 3,
+  "maxConcurrentTests": 3,
+  "maxSourceBytes": 48000,
+  "prompts": {
+    "task": "请读取所选游戏资料，在本任务工作区实现 Bot，按系统指令保存有效提交。准备交卷时调用交卷工具。",
+    "testingEnabled": "保存草稿后调用 test_bot，每批测试 {{matchesPerTest}} 局。第一次通过后立即调用 submit_bot。remainingBatches 为 null 表示批次不限，为 0 表示额度已用完。",
+    "testingDisabled": "本任务已关闭测试。用 save_bot 保存草稿后直接调用 submit_bot 提交。",
+    "countdown": "你有 {{timeLimitSeconds}} 秒工作时间，工具执行和排队期间暂停。可用 get_remaining_time 查询剩余毫秒数。时间用完后仍可调用的工具：{{allowedTools}}。请预留时间保存并评测候选，尽早形成有效提交。",
+    "noToolsAfterTimeout": "无",
+    "competition": "本场比赛采用 {{playerCount}} 个席位，最多 {{maxTurns}} 回合，规则如下。\n{{rules}}\n你是第 {{seat}} 席。评测对照仍使用固定种子和评测配置。请控制每回合计算量，无法按时返回合法方向的 Bot 在比赛中会被淘汰。",
+    "retry": {
+      "resume": "模型请求在之前中断，请继续同一任务。",
+      "remainingTests": "剩余测试批次：{{remainingBatches}}。",
+      "unlimitedTests": "不限",
+      "testsDisabled": "当前游戏已关闭测试。",
+      "draft": "已有草稿，请先使用 read_bot 查看。",
+      "submitted": "已有有效提交，可以继续优化或直接交卷。",
+      "noSubmission": "尚无有效提交，请优先得到可提交的版本。"
+    }
+  },
+  "modelMaxRetries": 1,
+  "providerOptions": {
+    "deepseek": {
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "http": {
+    "maxRequestBytes": 4096,
+    "runPageSize": 50,
+    "eventPageSize": 200
+  }
+}

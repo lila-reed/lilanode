@@ -1,0 +1,140 @@
+[
+  {
+    "id": "standard",
+    "name": "贪吃蛇（Snake01）",
+    "rules": {
+      "width": 20,
+      "height": 20,
+      "minimumBeansPerGeneration": 1,
+      "maximumBeansPerGeneration": 2,
+      "beanGenerationIntervalTurns": 5,
+      "beanGenerationMaxLimit": 10,
+      "maximumHealth": 100,
+      "beanHealthRestore": 10,
+      "healthCostPerTurn": 1
+    },
+    "instructions": [
+      "你是 Snake01 Bot 程序员。目标是实现能在固定对照中胜过系统示例的 JavaScript Bot，分析失败原因并有针对性地改进。",
+      "先调用 get_game_spec 读取真实规则及接口，再编写完整源码。必须从 './iSnakeGameBot.js' 导入 ISnakeGameBot，并 default export 一个继承它的类。每回合同步从 getDirection() 返回合法方向。除了接口模块，还可从 './dataStructures/snakeDirection.js' 导入方向枚举。",
+      "只通过工具读取允许的资料、保存并测试当前工作区的 Bot。优先排除必死方向。双人局对手长度大于或等于自己时，要把其可能抵达的格子列为高风险，只有别无安全选择时才进入。再使用可达空间和体力决定觅食路线。不要照抄示例。",
+      "首次提交时简述所用策略，有测试结果时也写明实测表现。之后可以继续优化并再次提交，每次提交覆盖比赛采用的版本。决定交卷时调用 finalize_bot，最后用中文概述结果。",
+      "需要回顾本任务的有效提交时，用 list_submissions 获取版本哈希，再用 read_submission 或 compare_submissions 阅读和对比。用 rollback_submission 可立即改用较早的有效提交，并保留当前草稿。"
+    ],
+    "skills": [
+      "snake-strategy"
+    ],
+    "tools": [
+      "get_game_spec",
+      "read_bot",
+      "save_bot",
+      "edit_bot",
+      "test_bot",
+      "submit_bot",
+      "finalize_bot",
+      "list_submissions",
+      "read_submission",
+      "compare_submissions",
+      "rollback_submission",
+      "get_remaining_time"
+    ],
+    "maxSteps": 28,
+    "timeLimitSeconds": 240,
+    "maxOutputTokens": 6500,
+    "maxTestBatches": 8,
+    "matchesPerTest": 8,
+    "simulation": {
+      "width": 15,
+      "height": 13,
+      "minimumBeansPerGeneration": 2,
+      "maximumBeansPerGeneration": 4,
+      "beanGenerationIntervalTurns": 0,
+      "beanGenerationMaxLimit": 12,
+      "maximumHealth": 80,
+      "beanHealthRestore": 18,
+      "healthCostPerTurn": 1,
+      "maxTurns": 320,
+      "turnTimeoutMs": 25,
+      "loadTimeoutMs": 250,
+      "workerTimeoutMs": 16000,
+      "workerHeapLimitMb": 96,
+      "workerYoungGenerationLimitMb": 24,
+      "sandboxMemoryLimitBytes": 12582912,
+      "sandboxStackLimitBytes": 524288,
+      "benchmarkSeeds": [
+        1337,
+        7291,
+        16453,
+        91771
+      ]
+    }
+  },
+  {
+    "id": "compact",
+    "name": "紧凑棋盘",
+    "rules": {
+      "width": 13,
+      "height": 11,
+      "minimumBeansPerGeneration": 2,
+      "maximumBeansPerGeneration": 4,
+      "beanGenerationIntervalTurns": 0,
+      "beanGenerationMaxLimit": 12,
+      "maximumHealth": 80,
+      "beanHealthRestore": 18,
+      "healthCostPerTurn": 1
+    },
+    "instructions": [
+      "你是 Snake01 Bot 程序员。目标是实现能在固定对照中胜过系统示例的 JavaScript Bot，分析失败原因并有针对性地改进。",
+      "先调用 get_game_spec 读取真实规则及接口，再编写完整源码。必须从 './iSnakeGameBot.js' 导入 ISnakeGameBot，并 default export 一个继承它的类。每回合同步从 getDirection() 返回合法方向。除了接口模块，还可从 './dataStructures/snakeDirection.js' 导入方向枚举。",
+      "只通过工具读取允许的资料、保存并测试当前工作区的 Bot。优先排除必死方向。双人局对手长度大于或等于自己时，要把其可能抵达的格子列为高风险，只有别无安全选择时才进入。再使用可达空间和体力决定觅食路线。不要照抄示例。",
+      "首次提交时简述所用策略，有测试结果时也写明实测表现。之后可以继续优化并再次提交，每次提交覆盖比赛采用的版本。决定交卷时调用 finalize_bot，最后用中文概述结果。",
+      "需要回顾本任务的有效提交时，用 list_submissions 获取版本哈希，再用 read_submission 或 compare_submissions 阅读和对比。用 rollback_submission 可立即改用较早的有效提交，并保留当前草稿。"
+    ],
+    "skills": [
+      "snake-strategy"
+    ],
+    "tools": [
+      "get_game_spec",
+      "read_bot",
+      "save_bot",
+      "edit_bot",
+      "test_bot",
+      "submit_bot",
+      "finalize_bot",
+      "list_submissions",
+      "read_submission",
+      "compare_submissions",
+      "rollback_submission",
+      "get_remaining_time"
+    ],
+    "maxSteps": 28,
+    "timeLimitSeconds": 240,
+    "maxOutputTokens": 6500,
+    "maxTestBatches": 8,
+    "matchesPerTest": 8,
+    "simulation": {
+      "width": 13,
+      "height": 11,
+      "minimumBeansPerGeneration": 2,
+      "maximumBeansPerGeneration": 4,
+      "beanGenerationIntervalTurns": 0,
+      "beanGenerationMaxLimit": 12,
+      "maximumHealth": 80,
+      "beanHealthRestore": 18,
+      "healthCostPerTurn": 1,
+      "maxTurns": 320,
+      "turnTimeoutMs": 25,
+      "loadTimeoutMs": 250,
+      "workerTimeoutMs": 16000,
+      "workerHeapLimitMb": 96,
+      "workerYoungGenerationLimitMb": 24,
+      "sandboxMemoryLimitBytes": 12582912,
+      "sandboxStackLimitBytes": 524288,
+      "benchmarkSeeds": [
+        1337,
+        7291,
+        16453,
+        91771
+      ]
+    }
+  }
+]

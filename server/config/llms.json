@@ -1,0 +1,376 @@
+[
+    {
+        "id": "openai-chatgpt",
+        "name": "OpenAI ChatGPT",
+        "base_url": "https://api.openai.com/v1",
+        "client_urls": {
+            "completions": "https://api.openai.com/v1/chat/completions",
+            "responses": "https://api.openai.com/v1/responses",
+            "anthropic": ""
+        },
+        "client_config": {
+            "completions": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7
+                }
+            },
+            "responses": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7
+                }
+            },
+            "anthropic": {
+                "headers": {},
+                "default_request": {}
+            }
+        },
+        "default_model": "gpt-6.2-astra"
+    },
+    {
+        "id": "anthropic-claude",
+        "name": "Anthropic Claude",
+        "base_url": "https://api.anthropic.com",
+        "client_urls": {
+            "completions": "",
+            "responses": "",
+            "anthropic": "https://api.anthropic.com/v1/messages"
+        },
+        "client_config": {
+            "completions": {
+                "headers": {},
+                "default_request": {}
+            },
+            "responses": {
+                "headers": {},
+                "default_request": {}
+            },
+            "anthropic": {
+                "headers": {},
+                "anthropic_version": "2026-10-21",
+                "default_request": {
+                    "max_tokens": 4096
+                }
+            }
+        },
+        "default_model": "claude-fable-5-2"
+    },
+    {
+        "id": "google-gemini",
+        "name": "Google Gemini",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta",
+        "client_urls": {
+            "completions": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+            "responses": "https://generativelanguage.googleapis.com/v1beta/openai/responses",
+            "anthropic": ""
+        },
+        "client_config": {
+            "completions": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7,
+                    "top_p": 0.95
+                }
+            },
+            "responses": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7,
+                    "top_p": 0.95
+                }
+            },
+            "anthropic": {
+                "headers": {},
+                "default_request": {}
+            }
+        },
+        "default_model": "gemini-4-hydrogen"
+    },
+    {
+        "id": "xai-grok",
+        "name": "xAI Grok",
+        "base_url": "https://api.x.ai/v1",
+        "client_urls": {
+            "completions": "https://api.x.ai/v1/chat/completions",
+            "responses": "https://api.x.ai/v1/responses",
+            "anthropic": ""
+        },
+        "client_config": {
+            "completions": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7,
+                    "top_p": 0.95
+                }
+            },
+            "responses": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7,
+                    "top_p": 0.95
+                }
+            },
+            "anthropic": {
+                "headers": {},
+                "default_request": {}
+            }
+        },
+        "default_model": "grok-4.20-0309-reasoning"
+    },
+    {
+        "id": "deepseek",
+        "name": "DeepSeek",
+        "base_url": "https://api.deepseek.com",
+        "client_urls": {
+            "completions": "https://api.deepseek.com/chat/completions",
+            "responses": "https://api.deepseek.com/responses",
+            "anthropic": "https://api.deepseek.com/anthropic/v1/messages"
+        },
+        "client_config": {
+            "completions": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7
+                }
+            },
+            "responses": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7
+                }
+            },
+            "anthropic": {
+                "headers": {},
+                "anthropic_version": "2023-06-01",
+                "default_request": {
+                    "max_tokens": 1024,
+                    "temperature": 0.7
+                }
+            }
+        },
+        "default_model": "deepseek-flash"
+    },
+    {
+        "id": "bigmodel-glm",
+        "name": "GLM",
+        "base_url": "https://open.bigmodel.cn",
+        "client_urls": {
+            "completions": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+            "responses": "https://open.bigmodel.cn/api/v1/responses",
+            "anthropic": "https://open.bigmodel.cn/api/anthropic/v1/messages"
+        },
+        "client_config": {
+            "completions": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 1,
+                    "thinking": {
+                        "type": "enabled"
+                    },
+                    "reasoning_effort": "max"
+                }
+            },
+            "responses": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 1,
+                    "reasoning": {
+                        "effort": "high"
+                    }
+                }
+            },
+            "anthropic": {
+                "headers": {},
+                "anthropic_version": "2023-06-01",
+                "default_request": {
+                    "max_tokens": 4096,
+                    "temperature": 1,
+                    "thinking": {
+                        "type": "enabled"
+                    }
+                }
+            }
+        },
+        "default_model": "glm-5.3"
+    },
+    {
+        "id": "zai-glm",
+        "name": "Z.AI GLM",
+        "base_url": "https://api.z.ai",
+        "client_urls": {
+            "completions": "https://api.z.ai/api/coding/paas/v4/chat/completions",
+            "responses": "https://api.z.ai/api/v1/responses",
+            "anthropic": "https://api.z.ai/api/anthropic/v1/messages"
+        },
+        "client_config": {
+            "completions": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 1,
+                    "thinking": {
+                        "type": "enabled"
+                    },
+                    "reasoning_effort": "max"
+                }
+            },
+            "responses": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 1,
+                    "reasoning": {
+                        "effort": "high"
+                    }
+                }
+            },
+            "anthropic": {
+                "headers": {},
+                "anthropic_version": "2023-06-01",
+                "default_request": {
+                    "max_tokens": 4096,
+                    "temperature": 1,
+                    "thinking": {
+                        "type": "enabled"
+                    }
+                }
+            }
+        },
+        "default_model": "glm-5.4"
+    },
+    {
+        "id": "moonshot-kimi",
+        "name": "Moonshot Kimi International",
+        "base_url": "https://api.moonshot.cn/v1",
+        "client_urls": {
+            "completions": "https://api.moonshot.cn/v1/chat/completions",
+            "responses": "https://api.moonshot.cn/v1/responses",
+            "anthropic": "https://api.moonshot.cn/anthropic/v1/messages"
+        },
+        "client_config": {
+            "completions": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7
+                }
+            },
+            "responses": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7
+                }
+            },
+            "anthropic": {
+                "headers": {},
+                "api_key_header": "Authorization",
+                "api_key_prefix": "Bearer ",
+                "default_request": {
+                    "max_tokens": 4096,
+                    "temperature": 0.7
+                }
+            }
+        },
+        "default_model": "kimi-k3.1-pro"
+    },
+    {
+        "id": "moonshot-kimi-com",
+        "name": "Moonshot Kimi",
+        "base_url": "https://api.moonshot.ai/v1",
+        "client_urls": {
+            "completions": "https://api.moonshot.ai/v1/chat/completions",
+            "responses": "https://api.moonshot.ai/v1/responses",
+            "anthropic": "https://api.moonshot.ai/anthropic/v1/messages"
+        },
+        "client_config": {
+            "completions": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7
+                }
+            },
+            "responses": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7
+                }
+            },
+            "anthropic": {
+                "headers": {},
+                "api_key_header": "Authorization",
+                "api_key_prefix": "Bearer ",
+                "default_request": {
+                    "max_tokens": 4096,
+                    "temperature": 0.7
+                }
+            }
+        },
+        "default_model": "kimi-k3.1-pro"
+    },
+    {
+        "id": "aliyun-qwen",
+        "name": "Aliyun Qwen",
+        "base_url": "https://ws-2l5jwmp5kbka83ap.cn-beijing.maas.aliyuncs.com",
+        "client_urls": {
+            "completions": "https://ws-2l5jwmp5kbka83ap.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions",
+            "responses": "https://ws-2l5jwmp5kbka83ap.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/responses",
+            "anthropic": "https://ws-2l5jwmp5kbka83ap.cn-beijing.maas.aliyuncs.com/apps/anthropic/messages"
+        },
+        "client_config": {
+            "completions": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7
+                }
+            },
+            "responses": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7
+                }
+            },
+            "anthropic": {
+                "headers": {},
+                "api_key_header": "Authorization",
+                "api_key_prefix": "Bearer ",
+                "default_request": {
+                    "max_tokens": 4096,
+                    "temperature": 0.7
+                }
+            }
+        },
+        "default_model": "qwen4-max"
+    },
+    {
+        "id": "cherryin",
+        "name": "CherryIN",
+        "base_url": "https://open.cherryin.ai",
+        "client_urls": {
+            "completions": "https://open.cherryin.ai/v1/chat/completions",
+            "responses": "https://open.cherryin.ai/v1/responses",
+            "anthropic": ""
+        },
+        "client_config": {
+            "completions": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7
+                }
+            },
+            "responses": {
+                "headers": {},
+                "default_request": {
+                    "temperature": 0.7
+                }
+            },
+            "anthropic": {
+                "headers": {},
+                "api_key_header": "Authorization",
+                "api_key_prefix": "Bearer ",
+                "default_request": {
+                    "max_tokens": 4096,
+                    "temperature": 0.7
+                }
+            }
+        },
+        "default_model": "deepseek/deepseek-v3.2(free)"
+    }
+]

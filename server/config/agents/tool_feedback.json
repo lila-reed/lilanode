@@ -1,0 +1,30 @@
+{
+  "lab": {
+    "noDraft": "工作区还没有候选 Bot",
+    "submitPassedDraft": "当前草稿已通过测试，请先提交这个版本。",
+    "benchmarkUnavailable": "测试额度已用完",
+    "testsDisabled": "当前游戏已关闭测试",
+    "finalized": "该选手已交卷",
+    "benchmarkRequired": "请先让当前版本通过对照测试",
+    "missingSubmission": "此任务尚未提交 Bot",
+    "testsFull": "对局执行器忙，请稍后重试",
+    "timeLimitReached": "工作时间已用完，无法继续调用此工具。",
+    "unknownSubmission": "找不到本任务中这个哈希对应的有效提交。请用 list_submissions 查看。"
+  },
+  "workspace": {
+    "invalidSource": "候选源码为空或超出体积限制",
+    "unreadableFile": "无法读取工作区文件"
+  },
+  "snake": {
+    "benchmarkRulesHeading": "## 本评测配置",
+    "workerTimeout": "对局执行超过总时限",
+    "workerCancelled": "对局已取消",
+    "workerFailed": "对局执行器异常终止",
+    "workerNoResult": "对局执行器未返回结果",
+    "invalidExport": "默认导出必须继承 ISnakeGameBot",
+    "unavailableModule": "Bot 导入了未开放的模块",
+    "nonNumericDirection": "getDirection() 必须同步返回数字方向",
+    "invalidDirection": "getDirection() 返回了非法方向",
+    "turnError": "第 {{turn}} 回合：{{message}}"
+  }
+}

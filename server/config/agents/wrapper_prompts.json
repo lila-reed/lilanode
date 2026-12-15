@@ -1,0 +1,16 @@
+{
+  "channel": "Channel: {{channel}}. {{instructions}}",
+  "classifier": "{{instructions}} Return only JSON with category and explanation. Allowed categories: {{categories}}",
+  "evaluator": {
+    "system": "Evaluate the response by this criterion: {{criteria}}. Return only JSON: {\"score\": number from 0 to 1, \"reason\": string}.",
+    "user": "Input: {{input}}\nResponse: {{output}}"
+  },
+  "harness": "Goal: {{task}}\nAvailable turns: {{maxTurns}}",
+  "knowledge": {
+    "system": "{{instructions}}\nKnowledge:\n{{context}}",
+    "document": "[{{id}}] {{text}}"
+  },
+  "skill": "Skill {{name}}: {{instructions}}",
+  "subagentResultSeparator": "\n---\n",
+  "workflow": "Workflow step: {{step}}\nInput: {{input}}"
+}

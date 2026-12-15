@@ -1,0 +1,31 @@
+{
+  "name": "lilanode",
+  "private": true,
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "check": "tsc --noEmit -p server/scripts/tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "3.0.146",
+    "@mastra/core": "1.87.0",
+    "@mastra/libsql": "1.32.0",
+    "@mastra/mcp": "2.11.0",
+    "@mastra/memory": "1.41.3",
+    "@openai/codex": "0.172.0",
+    "@openai/codex-sdk": "0.172.0",
+    "better-sqlite3": "13.2.0",
+    "tsx": "4.23.15",
+    "winston": "3.19.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "6.0.3"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.2.0": true,
+    "esbuild@0.28.2": true
+  }
+}

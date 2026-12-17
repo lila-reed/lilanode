@@ -1,6 +1,14 @@
 # lilanode 版本更新说明
 
-## `600aba8` 之后（未提交）· 对话搜索参数
+## `3f86ba8` 之后（未提交）· 语音合成
+
+[synthesis.ts](server/scripts/speech/synthesis.ts) 新增 `SpeechService`、ElevenLabs 和千问适配器。宿主传入 ElevenLabs 客户端或千问合成器工厂，即可查询音色并将文本合成为音频 Buffer。可传原生选项，也可直接使用客户端或工厂。千问默认列出部分 3.1 Flash 音色，宿主可提供自己的音色目录。
+
+使用新接口的宿主需自行安装对应 SDK 并提供凭据。已验证 `@elevenlabs/elevenlabs-js@2.84.0` 和 `dashscope-sdk-nodejs@0.1.0`。现有调用方无需安装新包或迁移数据。
+
+[初始化脚本](scripts/initialize_workspace.cjs) 补装依赖时不再传递父级 npm 导出的 `npm_config_allow_scripts`，避免 npm 12 拒绝项目安装。允许执行的安装脚本仍由目标项目配置。
+
+## `600aba8` → `3f86ba8` · 对话搜索参数
 
 [llm_chat_store.ts](server/scripts/sqlite/llm_chat_store.ts) 新增可选字段 `searchEntryId` 和 `searchMaxCalls`，用于恢复每个对话独立选择的搜索连接和调用次数。沿用现有 JSON，无需迁移表。旧对话缺少这两个字段时由宿主提供默认值。使用严格校验的宿主需接受新增字段，并在执行前核对连接权限和次数范围。公共库不替宿主决定哪些条目可见。
 

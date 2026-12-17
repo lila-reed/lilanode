@@ -15,7 +15,10 @@ function npmCommand(args, cwd) {
 }
 
 function options(cwd) {
-  return { cwd, env: { ...process.env, PATH: path.dirname(process.execPath) + path.delimiter + process.env.PATH }, stdio: "inherit", windowsHide: true };
+  const env = { ...process.env, PATH: path.dirname(process.execPath) + path.delimiter + process.env.PATH };
+  // npm 12 拒绝将父进程导出的 allow-scripts 用于项目安装，改由目标项目声明。
+  delete env.npm_config_allow_scripts;
+  return { cwd, env, stdio: "inherit", windowsHide: true };
 }
 
 function packageExists(name, directory) {

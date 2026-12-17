@@ -1,6 +1,12 @@
-# lilanode 版本更新说明
+# lilanode 版本更新说明(题目版本号是该改动之前的最后一个git版本号，用于比较父 repo 已提交记录里是否包含此改动)
 
-## `3f86ba8` 之后（未提交）· 语音合成
+## `3e52901` · 千问设计音色
+
+[voice_design.ts](server/scripts/speech/voice_design.ts) 新增 Qwen-Audio-TTS/CosyVoice 音色设计 HTTP 客户端，可创建 WAV 预览并分页查询设计音色。默认使用北京 `dashscope.aliyuncs.com`，可注入北京业务空间专属 endpoint、fetch 和超时。列表过滤掉不含 `-vd-` 的复刻音色，并依据原始页长度返回 `hasMore`。所有请求不自动重试，错误不包含原始响应、传输错误或密钥。
+
+宿主可调用 `createQwenVoiceDesign(apiKey, fetchImpl?, { endpoint?, timeoutMs? })`。列表页码从 0 开始；返回预览音频为 WAV base64。该客户端不新增依赖，也不影响现有语音合成接口。
+
+## `3f86ba8` · 语音合成
 
 [synthesis.ts](server/scripts/speech/synthesis.ts) 新增 `SpeechService`、ElevenLabs 和千问适配器。宿主传入 ElevenLabs 客户端或千问合成器工厂，即可查询音色并将文本合成为音频 Buffer。可传原生选项，也可直接使用客户端或工厂。千问默认列出部分 3.1 Flash 音色，宿主可提供自己的音色目录。
 
@@ -8,11 +14,11 @@
 
 [初始化脚本](scripts/initialize_workspace.cjs) 补装依赖时不再传递父级 npm 导出的 `npm_config_allow_scripts`，避免 npm 12 拒绝项目安装。允许执行的安装脚本仍由目标项目配置。
 
-## `600aba8` → `3f86ba8` · 对话搜索参数
+## `600aba8` · 对话搜索参数
 
 [llm_chat_store.ts](server/scripts/sqlite/llm_chat_store.ts) 新增可选字段 `searchEntryId` 和 `searchMaxCalls`，用于恢复每个对话独立选择的搜索连接和调用次数。沿用现有 JSON，无需迁移表。旧对话缺少这两个字段时由宿主提供默认值。使用严格校验的宿主需接受新增字段，并在执行前核对连接权限和次数范围。公共库不替宿主决定哪些条目可见。
 
-## `9c90174` → `600aba8` · 多条搜索连接与对话搜索开关
+## `9c90174` · 多条搜索连接与对话搜索开关
 
 本次支持多条搜索连接、按连接测试和持久化对话的搜索选项。没有新增 npm 依赖或 SQLite 表。
 

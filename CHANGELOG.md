@@ -1,5 +1,11 @@
 # lilanode 版本更新说明(题目版本号是该改动之前的最后一个git版本号，用于比较父 repo 已提交记录里是否包含此改动)
 
+## `3c9843d` · 千问音色复刻
+
+[voice_design.ts](server/scripts/speech/voice_design.ts) 的 `createQwenVoiceDesign` 新增 `clone({ targetModel, prefix, audio })`，支持用公网 HTTP(S) 地址或 WAV、MP3、M4A 的 Base64 Data URI 复刻声音。本地文件上限为 10 MiB。宿主可用 `isQwenCloneAudio` 校验传输格式。创建返回音色 ID 和目标模型，不包含预览音频。请求失败时不自动重试，错误不包含密钥或参考音频。
+
+已有调用方无需调整。`list(pageIndex, pageSize)` 仍只列出设计音色，需要同时显示复刻音色时传入第三个参数 `true`，`hasMore` 仍根据云端原始分页长度计算。
+
 ## `3e52901` · 千问设计音色
 
 [voice_design.ts](server/scripts/speech/voice_design.ts) 新增 Qwen-Audio-TTS/CosyVoice 音色设计 HTTP 客户端，可创建 WAV 预览并分页查询设计音色。默认使用北京 `dashscope.aliyuncs.com`，可注入北京业务空间专属 endpoint、fetch 和超时。列表过滤掉不含 `-vd-` 的复刻音色，并依据原始页长度返回 `hasMore`。所有请求不自动重试，错误不包含原始响应、传输错误或密钥。

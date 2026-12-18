@@ -1,6 +1,38 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createQwenVoiceDesign } from './voice_design.js';
+import { createQwenVoiceDesign, isQwenCloneAudio } from './voice_design.js';
+
+test('validates clone URL and bounded base64 audio without large regex work', () => {
+  assert.equal(isQwenCloneAudio('https://audio.example.org/sample.wav'), true);
+  assert.equal(isQwenCloneAudio('http://user:pass@audio.example.org/a.wav'), false);
+  assert.equal(isQwenCloneAudio('ftp://audio.example.org/a.wav'), false);
+  assert.equal(isQwenCloneAudio('data:audio/wav;base64,YWJj'), true);
+  assert.equal(isQwenCloneAudio('data:audio/mpeg;base64,'), false);
+  assert.equal(isQwenCloneAudio('data:audio/wav;base64,@@@'), false);
+  assert.equal(isQwenCloneAudio(`data:audio/mp4;base64,${'A'.repeat(14 * 1024 * 1024)}`), false);
+});
+
+test('clones from URL and local data URL, hiding transport details', async () => {
+  const requests: any[] = [];
+  const client = createQwenVoiceDesign('private-key', async (_url, init) => {
+    requests.push(JSON.parse(String(init?.body)));
+    return Response.json({ output: { voice_id: 'qwen3-tts-flash-host-unique', target_model: 'qwen3-tts-flash' } });
+  });
+  const audioUrl = 'https://audio.example.org/voice.wav';
+  assert.deepEqual(await client.clone({ targetModel: 'qwen3-tts-flash', prefix: 'host', audio: audioUrl }), {
+    voiceId: 'qwen3-tts-flash-host-unique', targetModel: 'qwen3-tts-flash',
+  });
+  await client.clone({ targetModel: 'qwen3-tts-flash', prefix: 'host', audio: 'data:audio/wav;base64,YWJj' });
+  assert.equal(requests[0].input.audio, audioUrl);
+  assert.equal(requests[0].input.action, 'create_voice');
+  assert.equal(requests[0].input.target_model, 'qwen3-tts-flash');
+  assert.equal(requests[1].input.audio, 'data:audio/wav;base64,YWJj');
+  let calls = 0;
+  const broken = createQwenVoiceDesign('private-key', async () => { calls++; throw new Error('private-key and URL leaked'); });
+  await assert.rejects(broken.clone({ targetModel: 'cosy', prefix: 'voice', audio: audioUrl }), error =>
+    error instanceof Error && !error.message.includes('private-key') && !error.message.includes(audioUrl));
+  assert.equal(calls, 1);
+});
 
 test('creates WAV preview with API fields and hides transport errors', async () => {
   let called: RequestInit | undefined;
@@ -30,6 +62,19 @@ test('lists only designed voices, uses zero-based pagination, and reports raw pa
   const page = await client.list(0, 2);
   assert.deepEqual(request.input, { action: 'list_voice', page_index: 0, page_size: 2 });
   assert.deepEqual(page, { voices: [{ voiceId: 'cosy-vd-abc', targetModel: 'cosy', status: 'OK', createdAt: '2026-12-17' }], hasMore: true });
+});
+
+test('optionally lists mixed clone pages and preserves raw pagination semantics', async () => {
+  const client = createQwenVoiceDesign('secret', async () => Response.json({ output: { voice_list: [
+    { voice_id: 'qwen3-tts-flash-vd-demo-id' },
+    { voice_id: 'qwen3-tts-flash-host-unique' },
+  ] } }));
+  const page = await client.list(3, 2, true);
+  assert.deepEqual(page.voices.map(voice => [voice.voiceId, voice.targetModel]), [
+    ['qwen3-tts-flash-vd-demo-id', 'qwen3-tts-flash'],
+    ['qwen3-tts-flash-host-unique', 'qwen3-tts-flash'],
+  ]);
+  assert.equal(page.hasMore, true);
 });
 
 test('refuses unsafe endpoints, unexpected models and invalid previews without retries', async () => {
